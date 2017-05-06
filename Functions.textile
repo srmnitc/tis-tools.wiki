@@ -1,4 +1,6 @@
 
+ --
+ 
 h2. find_paths(start,stop)
 
 Go through each path for each interface and assign the path to either AA,AB,BA,BB or UN type.
@@ -17,4 +19,12 @@ Five text files AA.dat, AB.dat, BB.dat, BA.dat and UN.dat are created in
 tis/la/interface/filename
 </pre>
 The number of the paths belonging to each category will be listed in the text file of the same name.
+
+h3. example:
+<pre>
+import tistools as tt
+find_paths(10,350)
+</pre>
+
+ --
 

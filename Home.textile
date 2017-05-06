@@ -19,10 +19,8 @@ It is easy to run tis-tools. First of all, a python script has to be created. Wh
 
 <pre>
 import tistools as tt
-
 #use some function
-
-</pre>pre>
+</pre>
 
 This script is to be run from the main tis simulation folder.
 
