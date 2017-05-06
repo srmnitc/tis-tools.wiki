@@ -6,8 +6,8 @@
 Go through each path for each interface and assign the path to either AA,AB,BA,BB or UN type. Paths numbered from _start_ to _stop_ will be considered when analysing the type of paths. This function needs to be run first to use the other functions listed below.
 
 *arguments*:
-* start=(integer) starting-path-no 
-* stop=(integer) ending-path-no 
+* _start=(integer)_ : starting-path-no 
+* _stop=(integer)_ : ending-path-no 
 
 *output*:
 Five text files AA.dat, AB.dat, BB.dat, BA.dat and UN.dat are created in
@@ -29,18 +29,18 @@ find_paths(10,350)
 Apply a selected binary using a pythonscript to all paths in the ensemble. This can be used to calculate order parameter trajectory, structure distribution etc.  
 
 *arguments*:
-* binary (string) : provide the name of the binary that needs to used(complete path). This is compiled using the scripts for the binary. Some selected scripts for binaries are given in -
+* _binary (string)_ : provide the name of the binary that needs to used(complete path). This is compiled using the scripts for the binary. Some selected scripts for binaries are given in -
 <pre>
 tis-tools.git/trunk/runscripts/
 </pre>
-* pathtype (string) : can be either 'AA','AB','BB' or 'BA'
-* vulcan=(bool) : can be either True or False. If True is provided, the job is run on vulcan, otherwise on the local computer.
-* jobs=(integer) : The number of jobs that are simulataneously run on vulcan. 
-* pythonscript=(string) : The address of the pythonscript. Use this option as
+* _pathtype (string)_ : can be either 'AA','AB','BB' or 'BA'
+* _vulcan=(bool)_ : can be either True or False. If True is provided, the job is run on vulcan, otherwise on the local computer.
+* _jobs=(integer)_ : The number of jobs that are simulataneously run on vulcan. 
+* _pythonscript=(string)_ : The address of the pythonscript. Use this option as
 <pre>
 pythonscript=home/tis-tools.git/trunk/runscripts/runscript-tis-binary.py
 </pre>
-* manual=(bool) : The option can be either True or False. This option is used to manually select the interfaces that should be considered in the analysis. If the option is set to False, all interfaces are considered. If it is set to True, a file called 'read_interfaces.dat' needs to be provided with the name of interfaces that needs to used in the analysis.
+* _manual=(bool)_ : The option can be either True or False. This option is used to manually select the interfaces that should be considered in the analysis. If the option is set to False, all interfaces are considered. If it is set to True, a file called 'read_interfaces.dat' needs to be provided with the name of interfaces that needs to used in the analysis.
 read_interfaces.dat should look like-
 <pre>
 f00
