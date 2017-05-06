@@ -3,17 +3,13 @@
 *find_paths*(start,stop)
 
 ---
-Go through each path for each interface and assign the path to either AA,AB,BA,BB or UN type.
+Go through each path for each interface and assign the path to either AA,AB,BA,BB or UN type. Paths numbered from _start_ to _stop_ will be considered when analysing the type of paths. This function needs to be run first to use the other functions listed below.
 
 *arguments*:
-
-* start=starting-path-no
-* stop=ending-path-no
-
-Paths numbered from _start_ to _stop_ will be considered when analysing the type of paths.
+* start=(integer) starting-path-no 
+* stop=(integer) ending-path-no 
 
 *output*:
-
 Five text files AA.dat, AB.dat, BB.dat, BA.dat and UN.dat are created in
 <pre>
 tis/la/interface/filename
@@ -30,11 +26,41 @@ find_paths(10,350)
 *average_trajectory*(binary,pathtype,vulcan=_bool_ ,jobs=_number_ ,pythonscript=_string_ ,manual=_bool_ ,cores=_number_ ,gzip=_bool_ ,queue=_string_ ,extension=_string_ )
 
 ---
-Apply a selected binary using a pythonscript to all paths in the ensemble. This can be used to calculate order parameter trajectory, structure distribution etc. 
+Apply a selected binary using a pythonscript to all paths in the ensemble. This can be used to calculate order parameter trajectory, structure distribution etc.  
 
 *arguments*:
-
-* binary=name : provide the name of the binary that needs to used. This is compiled using the scripts for the binary. Some selected scripts for binaries are given in -
+* binary (string) : provide the name of the binary that needs to used(complete path). This is compiled using the scripts for the binary. Some selected scripts for binaries are given in -
 <pre>
 tis-tools.git/trunk/runscripts/
+</pre>
+* pathtype (string) : can be either 'AA','AB','BB' or 'BA'
+* vulcan=(bool) : can be either True or False. If True is provided, the job is run on vulcan, otherwise on the local computer.
+* jobs=(integer) : The number of jobs that are simulataneously run on vulcan. 
+* pythonscript=(string) : The address of the pythonscript. Use this option as
+<pre>
+pythonscript=home/tis-tools.git/trunk/runscripts/runscript-tis-binary.py
+</pre>
+* manual=(bool) : The option can be either True or False. This option is used to manually select the interfaces that should be considered in the analysis. If the option is set to False, all interfaces are considered. If it is set to True, a file called 'read_interfaces.dat' needs to be provided with the name of interfaces that needs to used in the analysis.
+read_interfaces.dat should look like-
+<pre>
+f00
+f01
+f02
+</pre>
+* cores=(integer) : provide the number of cores. This function does not work as of now.
+* gzip=(bool) : Set to True if the paths are in .gz format, otherwise set to False.
+* queue=(string) : provide the name of the queue that is to be used in vulcan. The option can be _serial_ , _edu_ , or _shorttime_ .
+* extension=(string) : The extension for the filename which will provided in each path folder.
+
+*output*
+A file with the following format interfacename-pathname-extension will be created in
+<pre>
+tis/la/interface/path/
+</pre>
+for example the file name could be f100000230.opd.dat where f10 is the interface, 0000230 is the path number and .opd.dat is the extension selected.
+
+*example*
+<pre>
+import tistools as tt
+tt.average_trajectory('/op/struct','AB',vulcan=True,jobs=50,pythonscript='runscripts/runscript-tis-binary.py',manual=False,cores=1,gzip=False,queue='serial',extension='opd.dat')
 </pre>
