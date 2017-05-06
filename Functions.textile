@@ -7,8 +7,8 @@ Go through each path for each interface and assign the path to either AA,AB,BA,B
 
 h3. arguments:
 
-start=starting-path-no
-stop=ending-path-no
+* start=starting-path-no
+* stop=ending-path-no
 
 Paths numbered from _start_ to _stop_ will be considered when analysing the type of paths.
 
@@ -28,3 +28,13 @@ find_paths(10,350)
 
 ---
 
+h2. average_trajectory(binary,pathtype,vulcan=_bool_,jobs=_number_,pythonscript=_string_,manual=_bool_,cores=_number_,gzip=_bool_,queue=_string_,extension=_string_)
+
+Apply a selected binary using a pythonscript to all paths in the ensemble. This can be used to calculate order parameter trajectory, structure distribution etc. 
+
+h3. arguments:
+
+* binary=name : provide the name of the binary that needs to used. This is compiled using the scripts for the binary. Some selected scripts for binaries are given in -
+<pre>
+tis-tools.git/trunk/runscripts/
+</pre>
