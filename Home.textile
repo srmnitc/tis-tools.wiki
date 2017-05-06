@@ -1,1 +1,30 @@
-Welcome to the tis-tools wiki!
+
+TIS-TOOLS is a python library to analyse TIS ensemble created using the TPS_wrapper code. It is essentially a set of functions which can be imported and used. The wiki support is minimal and will be updated soon!
+
+
+h3. Setting up
+
+Tis tools can be set-up by cloning the repository from github:
+
+<pre>
+svn checkout https://github.com/srmnitc/tis-tools.git
+</pre>
+
+In order to use this module, the location of the downloaded version of tis-tools has to be added to the PYTHONPATH variable in your profile.
+
+
+h3. How to run the code.
+
+It is easy to run tis-tools. First of all, a python script has to be created. Which might look like this-
+
+<pre>
+import tistools as tt
+
+#use some function
+
+</pre>pre>
+
+This script is to be run from the main tis simulation folder.
+
+A detailed description of functions will be added soon. In addition to  _tistools_ module, there is tistools_helpers module which has more functions that can be implemented and used. 
+
