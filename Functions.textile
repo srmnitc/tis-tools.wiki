@@ -1,18 +1,17 @@
 
 ---
-
-*#find_paths#*(start,stop)
-
+*find_paths*(start,stop)
+---
 Go through each path for each interface and assign the path to either AA,AB,BA,BB or UN type.
 
-h3. arguments:
+*arguments*:
 
 * start=starting-path-no
 * stop=ending-path-no
 
 Paths numbered from _start_ to _stop_ will be considered when analysing the type of paths.
 
-h3. output:
+*output*:
 
 Five text files AA.dat, AB.dat, BB.dat, BA.dat and UN.dat are created in
 <pre>
@@ -20,19 +19,18 @@ tis/la/interface/filename
 </pre>
 The number of the paths belonging to each category will be listed in the text file of the same name.
 
-h3. example:
+*example*:
 <pre>
 import tistools as tt
 find_paths(10,350)
 </pre>
 
 ---
-
-h2. average_trajectory(binary,pathtype,vulcan=_bool,jobs=_number,pythonscript=_string,manual=_bool_,cores=_number_,gzip=_bool_,queue=_string_,extension=_string_)
-
+*average_trajectory*(binary,pathtype,vulcan=_bool_,jobs=_number_,pythonscript=_string_,manual=_bool_,cores=_number_,gzip=_bool_,queue=_string_,extension=_string_)
+---
 Apply a selected binary using a pythonscript to all paths in the ensemble. This can be used to calculate order parameter trajectory, structure distribution etc. 
 
-h3. arguments:
+*arguments*:
 
 * binary=name : provide the name of the binary that needs to used. This is compiled using the scripts for the binary. Some selected scripts for binaries are given in -
 <pre>
