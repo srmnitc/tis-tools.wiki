@@ -28,7 +28,7 @@ find_paths(10,350)
 </pre>
 
 ---
-*average_trajectory*(binary,pathtype,vulcan=_bool_,jobs=_number_,pythonscript=_string_,manual=_bool_,cores=_number_,gzip=_bool_,queue=_string_,extension=_string_)
+*average_trajectory*(binary,pathtype,vulcan=_bool_ ,jobs=_number_ ,pythonscript=_string_ ,manual=_bool_ ,cores=_number_ ,gzip=_bool_ ,queue=_string_ ,extension=_string_ )
 ---
 Apply a selected binary using a pythonscript to all paths in the ensemble. This can be used to calculate order parameter trajectory, structure distribution etc. 
 
