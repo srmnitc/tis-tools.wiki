@@ -1,5 +1,5 @@
 
- ---
+---
 
 h2. find_paths(start,stop)
 
@@ -26,5 +26,5 @@ import tistools as tt
 find_paths(10,350)
 </pre>
 
- ---
+---
 
