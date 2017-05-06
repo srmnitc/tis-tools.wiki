@@ -1,7 +1,7 @@
 
 ---
 
-h2. find_paths(start,stop)
+*#find_paths#*(start,stop)
 
 Go through each path for each interface and assign the path to either AA,AB,BA,BB or UN type.
 
