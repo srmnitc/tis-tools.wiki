@@ -3,7 +3,6 @@
 *find_paths*(start,stop)
 
 ---
-
 Go through each path for each interface and assign the path to either AA,AB,BA,BB or UN type.
 
 *arguments*:
@@ -29,6 +28,7 @@ find_paths(10,350)
 
 ---
 *average_trajectory*(binary,pathtype,vulcan=_bool_ ,jobs=_number_ ,pythonscript=_string_ ,manual=_bool_ ,cores=_number_ ,gzip=_bool_ ,queue=_string_ ,extension=_string_ )
+
 ---
 Apply a selected binary using a pythonscript to all paths in the ensemble. This can be used to calculate order parameter trajectory, structure distribution etc. 
 
