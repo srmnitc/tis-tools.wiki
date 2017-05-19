@@ -4,12 +4,16 @@ This guide will talk about the example python script. This example script is pro
 tis-tools.git/trunk/examples
 </pre>pre>
 
+---
+
 h2. How to find AB, BB, AA, BA paths in tis ensemble?
 
 In the example script, use the function:
 find_paths(start,stop)
 
 where start and stop correspond to the path numbers. After running the code, there will be "AA.dat" and so on in tis/la/interface/ folder where these files are located. The path numbers of the paths that belong to each catergory will be listed in the text file of the same name.
+
+---
 
 h2. How to find structural distribution of the ensemble?
 
@@ -18,3 +22,13 @@ The structural distribution can be found out by using the average_trajectory fun
 <pre>
 tis/la/interface/path/
 </pre>
+
+---
+
+h2. How to find the ensemble average after finding structural distribution?
+
+After running the steps mentioned in the question above, in the script, use the function
+combine_averages('AB',columns=4,extension='.opd.dat')
+
+For an explanation of the arguments, please see the Functions guide. After running the code, a file 'averaged_data.dat' will be created in the folder in which you are running the script from.
+
