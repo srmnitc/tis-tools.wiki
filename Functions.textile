@@ -1,4 +1,10 @@
 
+h2. %{color:#607d8b}Run Options%
+
+|=. *_[[Functions#find_paths|find_paths]]_*               |=. *_[[Run_options#maxlength|maxlength]]_*   |=. *_[[Run_options#mdbinary|mdbinary]]_*                     |
+
+
+
 ---
 *find_paths*(start,stop)
 
