@@ -1,10 +1,6 @@
 
 h2. %{color:#607d8b}Run Options%
 
-|=. *_[[Functions#find_paths|find_paths]]_*               |=. *_[[Run_options#maxlength|maxlength]]_*   |=. *_[[Run_options#mdbinary|mdbinary]]_*                     |
-
-
-
 ---
 *find_paths*(start,stop)
 
@@ -97,4 +93,89 @@ A file with named averaged_data.dat will be created in which you are running the
 <pre>
 import tistools as tt
 tt.combine_averages('AB',columns=4,manual=False,extension='opd.dat')
+</pre>
+
+---
+*setup_histogram*(nhistograms,histomin,histomax,histobins)
+
+---
+Initialise histograms.
+
+*arguments*:
+* _nhistograms (integer)_ : number of histograms to be created.
+* _histomin (integer)_ : the lower bound of the histogram
+* _histomax (integer)_ : the upper bound of the histogram
+* _histobins (integer)_ : number of bins in the histogram 
+
+*output*
+return a list of histograms
+
+*example*
+<pre>
+import tistools as tt
+histograms = tt.setup_histogram(4,0,20,200)
+</pre>
+
+---
+*create_histogram*(file,histograms,binary,addvalue=_integer_)
+
+---
+Read a file(a single time step from a LAMMPS dump file) and create structure distribution histograms (for fcc, bcc, hcp and undefined). The function can be enclosed in a loop to read multiple files.
+Requires an order parameter which produces lists of atom ids belonging to fcc, bcc, hcp and undefined structures and a list of undefined atoms. The order parameter code can be found along with the code in-
+<pre>
+trunk/orderparameter/for_lists
+</pre>
+
+*arguments*:
+* _file (string)_ : Input file to be read. The file should a single timestep from a LAMMPS dump file.
+* _histograms (list of histograms)_ : the list of histograms that is created using the create_histogram function.
+* _binary (string)_ : binary which produces lists of atom ids for atoms in bcc, fcc, hcp, undefined  structures and on the surface.
+* _addvalue (float)_ : the value that is to be added to the histogram bin for each atom in a particular bin range. 
+
+*output*
+return a list of histograms
+
+*example*
+<pre>
+import tistools as tt
+histos = tt.create_histogram('731.dat',histos,'./struct')
+</pre>
+
+---
+*normalise_histogram*(histograms,normalise=_string_,outputfile=_string_)
+
+---
+Normalise the histograms created using create_histogram function. There are various methods to normalise the histogram as explained below.
+
+_perbin_ : normalise the values per bin. For example, if there are three histograms with three bins each, the values in the first bin of each histogram is summed and the histogram values are divided with this.
+
+for histograms A,B,C with three bins each, A will be normalised by,
+
+A[0] = A[0]/(A[0] + B[0] + C[0])
+A[1] = A[1]/(A[1] + B[1] + C[1])
+
+and so on.
+
+_peraverage_ : normalise each bins by the number of values collected in each bin. For example, if A histogram has three bins. If bin 0 has three values in it, it will be normalised by A[0]/3.
+
+_perhisto_ : normalise the histogram by the histogram total, for example for a histogram A with three bins,
+
+A[0] = A[0]/(A[0] + A[1] + A[2])
+A[1] = A[1]/(A[0] + A[1] + A[2])
+
+and so on.
+
+
+*arguments*:
+* _histograms (list of histograms)_ : the list of histograms that is created using the create_histogram function.
+* _normalise (string)_ : can be 'perbin', 'peraverage' or 'perhisto'. See above for description.
+* _outputfile (string)_ : Name of the output file. 
+
+*output*
+Creates an output file speacified by _outputfile_ option which contains the normalised histogram.
+
+*example*
+<pre>
+import tistools as tt
+tt.normalise_histograms(histos,normalise='perbin')
 </pre>

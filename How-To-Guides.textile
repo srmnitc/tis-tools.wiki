@@ -32,3 +32,39 @@ combine_averages('AB',columns=4,extension='.opd.dat')
 
 For an explanation of the arguments, please see the Functions guide. After running the code, a file 'averaged_data.dat' will be created in the folder in which you are running the script from.
 
+
+---
+
+h2. How to create histograms of BCC, FCC, HCP and undefined structures as a function of distance from the surface?
+
+Creating histograms consists of three steps. 
+
+* The first step consists of setting up the histograms. This can be done with the help of setup_histogram function.
+
+  <pre>
+  import tistools as tt
+  histos = tt.setup_histogram(4,0,10,100)
+  </pre>
+
+  the first argument would be 4 because we need four histograms (bcc, fcc, hcp and undefined). The histogram minimum, maximum and number of bins can be selected according to the requirement.
+
+* Next step is calculated the distribution from a file. The file should be a *single timeslice from a LAMMPS dump file*.
+
+  <pre>
+  histos = tt.create_histogram('conf.dump',histos,'./struct')
+  </pre>
+
+  If more files are to be read, this function can be enclosed in a loop. For example to read file_0.dat to file_15.dat,
+
+  <pre>
+  for i in range(16):
+  	filename = 'file_'+str(i)+'.dat'
+  	histos = tt.create_histogram(filename,histos,'./struct')
+  </pre>
+
+* The last step is to normalise the histogram. There are various methods available for generalizing the histogram which are explained in the functions section.
+  <pre>
+  tt.normalise_histograms(histos,normalise='perbin',outputfile='histo.dat')
+  </pre>
+
+After this step, a file specified by the outputfile option should be created. This file will have five columns. The first column is the x value of the histogram. The other columns are bcc, fcc, hcp and undefined in order.
